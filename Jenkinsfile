@@ -1,0 +1,47 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                echo 'GitHub source code retrieved'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'python -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Automated Testing') {
+            steps {
+                bat 'python -m pytest -v'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t duplicate-file-detection:latest .'
+            }
+        }
+
+        stage('Deploy Application') {
+            steps {
+                bat 'docker run --rm -v "%WORKSPACE%/sample_data:/data:ro" duplicate-file-detection:latest /data'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Complete CI/CD Pipeline Successful!'
+        }
+
+        failure {
+            echo 'CI/CD Pipeline Failed!'
+        }
+    }
+}
