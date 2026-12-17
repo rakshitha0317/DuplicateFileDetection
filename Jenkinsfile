@@ -12,13 +12,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install -r requirements.txt'
+                bat '"C:\\Users\\raksh\\AppData\\Local\\Python\\bin\\python.exe" -m pip install -r requirements.txt'
             }
         }
 
         stage('Automated Testing') {
             steps {
-                bat 'python -m pytest -v'
+                bat '"C:\\Users\\raksh\\AppData\\Local\\Python\\bin\\python.exe" -m pytest -v'
             }
         }
 
